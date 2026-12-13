@@ -68,6 +68,17 @@ Our build (ASRock B450M Pro4) booted with this setup.
 
 To reuse an EVGA-pinout SATA cable, you have to repin it with a Molex Mini-Fit Jr (5557) depinning tool. Two staples work, and so does this 3D-printable tool: https://www.printables.com/model/469579-molex-5557-pin-removal-tool. **Meter the SATA plug before connecting any drive.**
 
+## CPU / PCIe / SATA: what we measured on this unit
+
+| Cable | Plugged into Segotep port | Reading at device end | Result |
+|---|---|---|---|
+| Amazon EVGA-style CPU 8-pin | CPU port | 12V **opposite** the latch, GND on latch side (reversed) | ❌ shorts, PSU trips |
+| Same Amazon CPU 8-pin | **PCIe port** | 4×12V on latch side, 4×GND opposite | ✅ correct, boots |
+| GPU PCIe 8-pin | PCIe port | 4×GND on latch side; opposite row 3×12V + sense GND at the +2 end | ✅ correct |
+| Amazon EVGA-style SATA | SATA port | pins don't match (see table above) | ❌ shorts, PSU trips. Needs a repin |
+
+So on this Segotep, **the CPU port doesn't match EVGA-style CPU cables, but the PCIe port does.** The SATA port doesn't match EVGA at all.
+
 ## Motherboard-end references (these are standard, so use them to check any cable)
 
 - **EPS / CPU 8-pin (at the motherboard plug):** 4×12V (yellow) on the latch side, 4×GND on the opposite side.
